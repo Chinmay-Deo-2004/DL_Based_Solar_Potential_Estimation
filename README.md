@@ -9,6 +9,15 @@
     </td>
   </tr>
 
+<tr>
+  <td><b>Pretrained Models</b></td>
+  <td>
+    <a href="https://huggingface.co/ChinmayDeo2004/solar-potential-estimation-models">
+      <img src="https://img.shields.io/badge/Hugging%20Face-Model%20Weights-FFD21E?logo=huggingface&logoColor=black">
+    </a>
+  </td>
+</tr>
+
   <tr>
     <td><b>Frameworks</b></td>
     <td>
