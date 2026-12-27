@@ -3,9 +3,10 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
+import rasterio
 import streamlit as st
 import tensorflow as tf
-import numpy as np
 from huggingface_hub import hf_hub_download
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,7 @@ st.set_page_config(
 )
 
 st.title("Solar Potential Estimation")
+
 st.write(
     "Upload a GeoTIFF satellite image to identify rooftops "
     "using deep learning-based semantic segmentation."
@@ -74,43 +76,74 @@ image = st.file_uploader(
 if image is not None:
     st.info(f"Uploaded: {image.name}")
 
-if image is not None and st.button(
-    "Segment rooftops",
-    type="primary",
-):
-    try:
-        with st.spinner("Loading segmentation model..."):
-            model = load_model(architecture)
+    if st.button(
+        "Segment rooftops",
+        type="primary",
+    ):
+        try:
+            with TemporaryDirectory() as directory:
+                input_path = Path(directory) / Path(image.name).name
+                output_path = Path(directory) / "mask.tif"
 
-        with TemporaryDirectory() as directory:
-            input_path = Path(directory) / Path(image.name).name
-            output_path = Path(directory) / "mask.tif"
+                input_path.write_bytes(image.getvalue())
 
-            input_path.write_bytes(image.getvalue())
+                # Validate input GeoTIFF.
+                with rasterio.open(input_path) as source:
+                    if source.count < 3:
+                        raise ValueError(
+                            "Input image must contain at least 3 bands."
+                        )
 
-            with st.spinner("Processing satellite imagery..."):
-                mask = predict_mask(
-                    model,
-                    input_path,
-                    output_path,
-                    threshold=threshold,
+                    if source.width == 0 or source.height == 0:
+                        raise ValueError("Input image is empty.")
+
+                    original = source.read([1, 2, 3])
+                    original = original.transpose(1, 2, 0)
+
+                # Load selected model.
+                with st.spinner(
+                    f"Loading {architecture} model..."
+                ):
+                    model = load_model(architecture)
+
+                # Run tiled segmentation.
+                with st.spinner(
+                    "Processing satellite imagery..."
+                ):
+                    mask = predict_mask(
+                        model,
+                        input_path,
+                        output_path,
+                        threshold=threshold,
+                    )
+
+                st.success("Segmentation completed!")
+
+                st.subheader("Results")
+
+                result_col1, result_col2 = st.columns(2)
+
+                with result_col1:
+                    st.image(
+                        original,
+                        caption="Original satellite image",
+                        clamp=True,
+                    )
+
+                with result_col2:
+                    st.image(
+                        (mask * 255).astype(np.uint8),
+                        caption=f"{architecture} rooftop mask",
+                        clamp=True,
+                    )
+
+                st.download_button(
+                    "Download GeoTIFF mask",
+                    data=output_path.read_bytes(),
+                    file_name="rooftop_mask.tif",
+                    mime="image/tiff",
                 )
 
-            st.success("Segmentation completed!")
-
-            st.subheader("Rooftop segmentation")
-            st.image(
-                (mask * 255).astype(np.uint8),
-                caption=f"{architecture} rooftop mask",
-            )
-
-            st.download_button(
-                "Download GeoTIFF mask",
-                data=output_path.read_bytes(),
-                file_name="rooftop_mask.tif",
-                mime="image/tiff",
-            )
-
-    except Exception as error:
-        st.error(f"Segmentation failed: {error}")
-        st.exception(error)
+        except Exception as error:
+            st.error(f"Segmentation failed: {error}")
+            st.exception(error)
