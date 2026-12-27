@@ -43,8 +43,11 @@
 </tr>
 </table>
 
+# Live Demo!
 
-This project segments rooftops from satellite imagery using deep learning and estimates annual solar potential from the predicted rooftop area and clear-sky irradiance.
+[![Open Solar Potential Estimation](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://solar-potential-estimation.streamlit.app/)
+
+[Try it out!](https://solar-potential-estimation.streamlit.app/) (I reckoned, what use are papers and accolades based on a solution you can't see and try for yourself?)
 
 ## Project structure
 ```text
