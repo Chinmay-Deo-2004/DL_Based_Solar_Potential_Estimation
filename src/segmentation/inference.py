@@ -5,11 +5,15 @@ import numpy as np
 import rasterio
 
 
+PATCH_SIZE = 256
+
+
 def predict_mask(
     model,
     image_path,
     output_path,
     threshold=0.5,
+    batch_size=8,
 ):
     with rasterio.open(image_path) as source:
         if source.count < 3:
@@ -26,18 +30,68 @@ def predict_mask(
 
         profile = source.profile.copy()
 
-    prediction = model.predict(
-        image[None, ...],
-        verbose=0,
+    height, width, _ = image.shape
+
+    # Pad dimensions to multiples of 256.
+    pad_h = (-height) % PATCH_SIZE
+    pad_w = (-width) % PATCH_SIZE
+
+    padded_image = np.pad(
+        image,
+        ((0, pad_h), (0, pad_w), (0, 0)),
+        mode="edge",
     )
 
-    mask = (
-        prediction[0, ..., 0] >= threshold
-    ).astype(np.uint8)
+    padded_h, padded_w, _ = padded_image.shape
 
+    # Generate tile coordinates.
+    coordinates = [
+        (y, x)
+        for y in range(0, padded_h, PATCH_SIZE)
+        for x in range(0, padded_w, PATCH_SIZE)
+    ]
+
+    mask = np.zeros(
+        (padded_h, padded_w),
+        dtype=np.uint8,
+    )
+
+    # Predict tiles in batches.
+    for start in range(0, len(coordinates), batch_size):
+        batch_coordinates = coordinates[
+            start:start + batch_size
+        ]
+
+        batch = np.stack([
+            padded_image[
+                y:y + PATCH_SIZE,
+                x:x + PATCH_SIZE,
+                :
+            ]
+            for y, x in batch_coordinates
+        ])
+
+        predictions = model.predict(
+            batch,
+            verbose=0,
+        )
+
+        for i, (y, x) in enumerate(batch_coordinates):
+            mask[
+                y:y + PATCH_SIZE,
+                x:x + PATCH_SIZE
+            ] = (
+                predictions[i, ..., 0] >= threshold
+            ).astype(np.uint8)
+
+    # Remove padding.
+    mask = mask[:height, :width]
+
+    # Preserve geospatial metadata.
     profile.update(
         count=1,
         dtype="uint8",
+        photometric="minisblack",
     )
 
     Path(output_path).parent.mkdir(
