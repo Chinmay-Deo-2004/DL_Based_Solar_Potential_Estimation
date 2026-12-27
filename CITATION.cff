@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the associated paper."
-  type: conference-paper
-  title: "Comparative Analysis of U-Net and U-Net++ for Rooftop Segmentation in Solar Potential Estimation"
-  authors:
-    - family-names: Deo
-      given-names: Chinmay
-    - family-names: Singh
-      given-names: Manjeet
-  year: 2025
-  doi: 10.1109/INSPECT67393.2025.11350341
+type: conference-paper
+title: "Comparative Analysis of U-Net and U-Net++ for Rooftop Segmentation in Solar Potential Estimation"
+authors:
+  - family-names: Deo
+    given-names: Chinmay
+  - family-names: Singh
+    given-names: Manjeet
+year: 2025
+doi: 10.1109/INSPECT67393.2025.11350341
