@@ -31,7 +31,6 @@ body:
         2. Upload...
         3. Select...
         4. Observe...
-      render: text
     validations:
       required: true
 
@@ -84,10 +83,17 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Error messages, logs, or screenshots
-      description: Paste relevant error messages or attach screenshots. Please remove any private information before submitting.
+      label: Error messages or logs
+      description: Paste relevant error messages. Please remove any private information before submitting.
       placeholder: Paste the relevant traceback or error output here.
-      render: text
+    validations:
+      required: false
+
+  - type: upload
+    id: attachments
+    attributes:
+      label: Screenshots and attachments
+      description: Upload screenshots or other files that help demonstrate the issue.
     validations:
       required: false
 
