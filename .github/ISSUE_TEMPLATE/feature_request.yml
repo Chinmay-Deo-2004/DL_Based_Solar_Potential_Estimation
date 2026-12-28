@@ -1,0 +1,86 @@
+name: Feature request
+description: Suggest a new feature, improvement, or extension to the project.
+title: "[FEATURE] "
+labels:
+  - enhancement
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea that could make this project better?
+
+        We'd love to hear it! You don't need to have an implementation ready. Explain what you'd like to see and why you think it would be useful.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the limitation, missing functionality, or opportunity you've identified.
+      placeholder: What would you like to improve, and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Describe your proposed solution
+      description: What would you like the project to do differently?
+      placeholder: Describe your proposed feature or improvement.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the project does this concern?
+      multiple: true
+      options:
+        - Streamlit application and user interface
+        - Rooftop segmentation and computer vision
+        - Geospatial processing
+        - Solar irradiance and energy estimation
+        - Data handling and exports
+        - Model training and evaluation
+        - Visualisation and reporting
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Have you considered any alternative approaches?
+      placeholder: Optional. Describe other solutions you have thought about.
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Possible implementation
+      description: If you have ideas about how this could be implemented, share them here.
+      placeholder: Optional. You don't need to know how to implement the feature to suggest it.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: contribution
+    attributes:
+      label: Would you be interested in working on this?
+      options:
+        - Yes, I'd like to work on it.
+        - I'd be interested in collaborating.
+        - I am only suggesting the idea.
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Add screenshots, references, examples, or anything else that might help explain your idea.
+    validations:
+      required: false
