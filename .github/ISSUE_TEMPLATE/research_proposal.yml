@@ -1,0 +1,116 @@
+name: Research proposal
+description: Propose an independent research experiment, model, methodology, or extension.
+title: "[RESEARCH] "
+labels:
+  - research
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea you'd like to investigate?
+
+        This project is also an opportunity to explore independent research. You can propose a new model, experiment with alternative approaches, investigate a limitation, or develop an entirely new direction.
+
+        You do not need to have preliminary results or a complete implementation. A well-motivated research question is a perfectly good starting point!
+
+  - type: textarea
+    id: research_question
+    attributes:
+      label: Research question or idea
+      description: What would you like to investigate?
+      placeholder: Describe your research idea or the question you want to answer.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and background
+      description: Why is this worth investigating? Is there an existing limitation, research gap, or opportunity?
+      placeholder: Explain the motivation behind your proposal.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: research_area
+    attributes:
+      label: Research area
+      multiple: true
+      options:
+        - Rooftop segmentation and computer vision
+        - Deep learning architectures
+        - Geospatial analysis and remote sensing
+        - Solar irradiance modelling
+        - Solar energy estimation
+        - Dataset development and annotation
+        - Model interpretability and explainability
+        - Computational efficiency and deployment
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: methodology
+    attributes:
+      label: Proposed methodology
+      description: What approach, architecture, experiment, or methodology are you considering?
+      placeholder: Describe your proposed approach. Preliminary details are welcome.
+    validations:
+      required: false
+
+  - type: textarea
+    id: data_resources
+    attributes:
+      label: Data and resources
+      description: Do you intend to use existing datasets, create a new dataset, or require additional computational resources?
+      placeholder: Mention datasets, tools, hardware, or other resources you may need.
+    validations:
+      required: false
+
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: Evaluation plan
+      description: How would you determine whether your proposed approach works?
+      placeholder: Mention possible metrics, baselines, comparisons, or experiments.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected_outcomes
+    attributes:
+      label: Expected outcomes
+      description: What do you hope to achieve or learn?
+      placeholder: Describe the expected technical or research contribution.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: involvement
+    attributes:
+      label: How would you like to participate?
+      options:
+        - I'd like to lead this research direction.
+        - I'd like to collaborate with others.
+        - I'd like mentorship while exploring this idea.
+        - I'm proposing the idea but cannot work on it currently.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References and related work
+      description: Include relevant papers, repositories, or other resources, if available.
+      placeholder: Add links, DOIs, paper titles, or other references.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Anything else you'd like us to know?
+    validations:
+      required: false
