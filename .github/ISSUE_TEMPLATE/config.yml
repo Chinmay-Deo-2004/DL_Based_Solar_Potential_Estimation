@@ -1,0 +1,9 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project README
+    url: https://github.com/Chinmay-Deo-2004/DL_Based_Solar_Potential_Estimation#readme
+    about: Read about the project, its setup, capabilities, and existing workflows.
+
+  - name: Contributing guidelines
+    url: https://github.com/Chinmay-Deo-2004/DL_Based_Solar_Potential_Estimation/blob/community/dev/CONTRIBUTING.md
+    about: Understand how to contribute, submit pull requests, and collaborate.

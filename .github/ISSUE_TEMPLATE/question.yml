@@ -1,0 +1,30 @@
+name: Question or discussion
+description: Ask for help, clarification, or discuss something related to the project.
+title: "[QUESTION] "
+labels:
+  - question
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question or something you'd like to discuss?
+
+        Feel free to ask! Beginners are welcome, and there's no such thing as a silly question.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: What's on your mind?
+      description: Describe what you'd like help with or discuss.
+      placeholder: Ask away!
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Share any relevant details, code snippets, screenshots, or links.
+    validations:
+      required: false
